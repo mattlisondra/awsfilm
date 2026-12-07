@@ -1,0 +1,53 @@
+/* AWS private pages. Colours and fonts are at the top. */
+:root {
+  --ink: #15100c; --body: #33291f; --muted: #6f6357; --faint: #a39686; --line: #e9e2da; --line2: #dbd1c6; --wash: #f7f3ee; --bg: #f3eee8;
+  --serif: Georgia, "Times New Roman", serif; --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --accent: #a4561f; --accent-deep: #6e3713; --accent-wash: #f8ece2; --red: #b8372c;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 14px; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+code { background: rgba(0,0,0,.06); padding: 1px 5px; border-radius: 5px; }
+
+/* Password gate. The page starts locked; site.js unlocks it. */
+.gate { display: none; min-height: 100vh; align-items: center; justify-content: center; padding: 24px 16px; background: radial-gradient(120% 90% at 50% 0%, #4a2b16 0%, #1d120a 60%, #120b06 100%); }
+html.locked .gate { display: flex; }
+html.locked .app { display: none; }
+.gate form { width: 100%; max-width: 380px; background: #fff; border-radius: 20px; padding: 26px 24px 22px; box-shadow: 0 40px 90px -40px rgba(0,0,0,.7); }
+.gate .wm { color: var(--ink); font-size: 30px; }
+.gate p { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin: 14px 0 16px; }
+.gate input { width: 100%; border: 1px solid var(--line2); border-radius: 12px; padding: 11px 13px; font-size: 15px; }
+.gate input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.gate button { width: 100%; margin-top: 10px; border: 0; border-radius: 12px; padding: 11px; background: var(--accent); color: #fff; font-weight: 600; cursor: pointer; }
+.gate button:hover { background: var(--accent-deep); }
+.gate .err { color: var(--red); font-size: 12.5px; min-height: 18px; margin-top: 8px; }
+
+/* Top bar */
+.top { position: sticky; top: 0; z-index: 20; background: #1d130c; color: #f1ebe4; display: flex; align-items: center; gap: 14px; padding: 10px 20px; flex-wrap: wrap; }
+.wm { font-family: var(--serif); font-size: 22px; letter-spacing: .18em; position: relative; display: inline-block; color: #fff; }
+.wm::after { content: ""; position: absolute; left: 3%; right: .18em; bottom: -5px; height: 2px; background: linear-gradient(90deg, #c8783a, #e9b27a); transform: rotate(-1deg); }
+.pages { display: inline-flex; background: rgba(255,255,255,.08); border-radius: 999px; padding: 3px; }
+.pages a { text-decoration: none; color: #d6cbbf; font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px; }
+.pages a.on { background: #fff; color: var(--ink); }
+.top .sp { flex: 1; }
+.tb { border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #f6f1eb; border-radius: 999px; padding: 7px 12px; cursor: pointer; font-size: 12.5px; font-weight: 600; }
+.tb:hover { background: rgba(255,255,255,.14); }
+
+main { max-width: 980px; margin: 0 auto; padding: 16px 16px 80px; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
+.panel h1 { font-family: var(--serif); font-weight: 400; font-size: 30px; margin: 0 0 4px; }
+.panel h2 { font-family: var(--serif); font-weight: 400; font-size: 22px; margin: 0 0 6px; }
+.panel p, .panel li { color: var(--body); line-height: 1.55; }
+.panel p { margin: 6px 0; }
+.panel ul { margin: 6px 0; padding-left: 20px; }
+.hero { border-top: 4px solid var(--accent); }
+.sub { color: var(--muted) !important; margin-top: 0 !important; }
+.foot { font-size: 11.5px; color: var(--faint); margin-top: 8px; }
+.links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.lk { font-size: 12px; font-weight: 600; border: 1px solid var(--line2); border-radius: 999px; padding: 4px 10px; text-decoration: none; background: #fff; }
+.lk:hover { border-color: var(--ink); }
+@media (max-width: 620px) { .top { position: static; padding: 10px 12px; gap: 8px; } }
+@media print { .top, .gate { display: none !important; } body { background: #fff; } .panel { break-inside: avoid; } }

@@ -1,0 +1,21 @@
+# Private plain data: published only encrypted, as data/*.enc.json (made by tools/seal.cjs).
+data/*.json
+!data/*.enc.json
+# Private documents never go in the repository.
+private/
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.fdx
+*.fountain
+# Local notes for Claude Code (may hold private context).
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+# Tools and system files
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
