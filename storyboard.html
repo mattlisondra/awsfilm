@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AWS | Storyboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233a2416'/%3E%3Crect x='6' y='9' width='9' height='6' rx='1.5' fill='%23e0a15e'/%3E%3Crect x='17' y='9' width='9' height='6' rx='1.5' fill='%23e0a15e'/%3E%3Crect x='6' y='18' width='9' height='6' rx='1.5' fill='%23e0a15e'/%3E%3Crect x='17' y='18' width='9' height='6' rx='1.5' fill='%23e0a15e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/storyboard.css">
+</head>
+<body>
+
+<div class="gate">
+  <form id="gateForm" autocomplete="off">
+    <span class="wm">AWS</span>
+    <p>Private pages. Enter the password to continue.</p>
+    <input id="gatePw" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password">
+    <button type="submit">Enter</button>
+    <div class="err" id="gateErr"></div>
+  </form>
+</div>
+
+<div class="app">
+<header class="top">
+  <button class="ib" id="menuBtn" aria-label="Show or hide the scene list" title="Scenes">☰</button>
+  <a class="brand hide-sm" href="./"><span class="wm">AWS</span></a>
+  <nav class="pages"><a href="./">Calendar</a><a href="storyboard.html" class="on">Storyboard</a></nav>
+  <span class="sp"></span>
+  <button class="pill" id="syncPill" type="button"></button>
+  <button class="ib" id="settingsBtn" title="Settings">⚙</button>
+  <button class="btn hide-sm" id="lockBtn">Lock</button>
+</header>
+<div class="shell">
+  <aside class="side"><div class="side-in" id="side"></div></aside>
+  <main class="mainpane" id="sbMain"></main>
+</div>
+</div>
+<div id="printArea"></div>
+
+<script src="assets/core.js"></script>
+<script src="assets/storyboard.js"></script>
+</body>
+</html>

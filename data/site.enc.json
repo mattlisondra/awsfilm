@@ -2,7 +2,7 @@
  "v": 1,
  "about": "Encrypted with the site password (AES-256-GCM, key from PBKDF2-SHA256). Made by tools/seal.cjs from data/site.json, which is not published.",
  "iter": 600000,
- "salt": "nWUV9qXWsFGfLxpTPnKNvg==",
- "iv": "1DYf0Et/tREJ/cVI",
- "ct": "XTsNQP4Dh3Y7KFbsGSMcLtQHd+xLErw33VfxGwB/ojwXquyV8uoM9vm/IC01DsO6grpabdftwBJDhPoHIQ7lqPazTbnDPGNjnXVAEbTyY95iKWKaWqfsEKppQ68aw3o056PoMfZzSm94bWaRQ8rJcWtSZqeTBCeHlp3jrz70OokzUtZQ/x7eeuYstyJq8VkWgpejy0eq8ww1liuc0QN+ymdJABlfCht3xw2p6snIK9qFShXEKLjy2ir1kLqRu0/V1xczxQYmhqUowS79EL83Exmgf7Vt9/fiXU4e2jAyXl1CFlYGi4j3FfNZz4tkE1WvrwxVqkOQNaHUKyxH2sUH+MetniJ4wA6uJc8TlJjI6oFLk9EfPloCdjCnMbHM6Q902A7U3N70EBLyNUxWX5XDL7hWarG+EGBye9PBjFX1gLqlu8YQMUkpPP0Xl0hDijnlhOJxWByjN9eGxdNHoDbqZlXUbCxq8KjZzGJTLDEMllS5C2CzhQaX4+8X48Uc5Fe6u332xl9vk+HtPoqCAu/nPgw/Ndk2kkXPGYe1erpAXNyGmC1vvxnTJzeKhffilGmIZNWI7lHQPkfo2iMvIdmKRoGbxK7oA+SNf6iOJGg2Rw=="
+ "salt": "5HV391sEydP68m+N62wkXw==",
+ "iv": "LX/SSpQF+twm08Op",
+ "ct": "OYmdkt5RQeG/Jy4152OCRbcbc5KC54+fitrZqlkRGdArzclc22hgYjh7rO5D5jcAqLYuqnXWp1zM5dyIdlUX5DxZys32Y6zT1Ju7HhwDT+EAsnuZ/n760xfSBkHTf5VQPvue77qyl9XyVwGPHM7WYs+WFRov1rRZzIRWACp/z5CopwYoum+ziY+QSmZrbgFAt403M5Yz+smpf+z7ZldKUoKZshR80j9gceDPGfBueWliV5q/Z1MAKuX9A7EtwhOvvBNoZaeRR3GyEnNprb2oYn0aHdss723WCNhJLzP2z0ExeF9e8x6cteAA+yrHYr/lVjEp5TAmtLeaATI//qaivnbGVkGG7uvTnN2TE8KI88wMhOzYWuWo7LMDqWfaW5jA1XWQLSa4d7rW7d9L/PjGloR8jWc="
 }

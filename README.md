@@ -1,33 +1,49 @@
 # awsfilm
 
-Private, password-protected pages for a film project, published with GitHub Pages at
-https://mattlisondra.com/awsfilm/.
+Two private, password-protected pages for a film project, published with GitHub Pages at
+https://mattlisondra.com/awsfilm/:
 
-The repository is public (GitHub Pages on the free plan needs that), so nothing private is
-stored here in readable form. Each page's content lives in `data/<name>.json` on the owner's
-computer and is published only encrypted, as `data/<name>.enc.json` (AES-256-GCM, key from
-PBKDF2-SHA256, the same salt for every file so one password opens every page). The page asks
-for the password and decrypts in the browser; an unlocked browser stays unlocked for 30 days
-until **Lock** is pressed. The password itself is not stored anywhere in the repository.
+- **Calendar** (`index.html`): month, week, day and schedule views like Google Calendar, for
+  timeline notes. All-day, timed and multi-day notes; click or drag to create, drag to move,
+  drag the bottom edge to resize; several calendars with colours; search; print.
+- **Storyboard** (`storyboard.html`): rough sketches, scene by scene, turned into clean,
+  consistent storyboard frames with the OpenAI image API, with character and style references,
+  versions, and printable sheets (save as PDF to share).
+
+## How the privacy works
+
+The repository is public (GitHub Pages on the free plan needs that), so nothing private is stored
+here in readable form.
+
+- `data/site.enc.json` holds the site settings, encrypted with the password (AES-256-GCM, key from
+  PBKDF2-SHA256, 600,000 iterations). The page asks for the password and decrypts in the browser.
+  An unlocked browser stays unlocked for 30 days until **Lock** is pressed.
+- What people add (calendar notes, storyboards, images) is encrypted in the browser with the same
+  key and saved to the **`data` branch** through the GitHub API, using a GitHub key that is itself
+  stored encrypted. GitHub Pages does not publish that branch.
+- Two people editing at once are merged item by item (the newer edit of an item wins).
+- Without a GitHub key (Settings), changes stay in that browser and are sent once a key is added.
 
 ## Files
 
 ```
-index.html          the home page (password gate, then the content)
-assets/site.js      the password gate and the home page
-assets/site.css     the look (colours at the top)
-data/*.enc.json     encrypted content (published)
-data/*.json         the same, readable; on the owner's computer only, never published
-tools/seal.cjs      encrypts every data/*.json into data/*.enc.json
-tools/check.cjs     checks nothing private is about to be published
-preview.bat         opens the pages on this computer at http://localhost:8001/
+index.html            the calendar
+storyboard.html       the storyboard
+assets/core.js        password gate, encryption, shared saving, settings (both pages)
+assets/calendar.js    the calendar
+assets/storyboard.js  the storyboard
+assets/*.css          the look
+data/site.enc.json    encrypted site settings (published)
+data/site.json        the same, readable; on the owner's computer only, never published
+tools/seal.cjs        encrypts data/*.json into data/*.enc.json
+tools/check.cjs       checks nothing private is about to be published
+preview.bat           opens the pages on this computer at http://localhost:8001/
 ```
 
 ## Changing something
 
 ```
-node tools/seal.cjs                 after editing data/*.json (asks for the password)
-node tools/seal.cjs --new-password  to change the password
+node tools/seal.cjs                 after editing data/site.json (asks for the password)
 node tools/check.cjs
 git add -A
 git commit -m "What changed"
@@ -35,5 +51,6 @@ git pull --rebase
 git push
 ```
 
-The pages update a minute or two after a push. Opening the HTML file directly does not work
-(browsers do not let a page opened as a file read its data); use `preview.bat`.
+Changing the password (`node tools/seal.cjs --new-password`) makes everything already saved on the
+`data` branch unreadable, because it was encrypted with the old key. Re-encrypt the `data` branch
+at the same time.
